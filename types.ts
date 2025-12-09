@@ -10,9 +10,11 @@ export interface Product {
 
 export interface ProductCardProps {
   product: Product;
+  onSelect?: (product: Product) => void;
 }
 
 export interface ProductCarouselProps {
   title: string;
   products: Product[];
+  onProductSelect: (product: Product) => void;
 }

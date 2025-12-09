@@ -3,7 +3,7 @@ import { ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
 import { ProductCardProps } from '../types';
 import { WHATSAPP_NUMBER, WHATSAPP_MESSAGE_PREFIX } from '../constants';
 
-const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) => {
   const { title, description, price, imageUrl, affiliateLink } = product;
 
   const handleWhatsAppClick = () => {
@@ -13,7 +13,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   const handleBuyClick = () => {
-    if (affiliateLink && affiliateLink !== '#') {
+    if (onSelect) {
+      onSelect(product);
+    } else if (affiliateLink && affiliateLink !== '#') {
       window.open(affiliateLink, '_blank');
     } else {
       handleWhatsAppClick();
@@ -22,11 +24,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-[24px] bg-[#1d1d1f] p-0 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-black/50">
-      
+
       {/* Image Container */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/5">
-        <img 
-          src={imageUrl} 
+      <div
+        className="relative aspect-[4/3] w-full overflow-hidden bg-white/5 cursor-pointer"
+        onClick={() => onSelect && onSelect(product)}
+      >
+        <img
+          src={imageUrl}
           alt={title}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -54,7 +59,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           <div className="grid grid-cols-2 gap-3">
             {/* Primary Button (Apple Blue) */}
-            <button 
+            <button
               onClick={handleBuyClick}
               className="flex items-center justify-center gap-1 rounded-full bg-[#0071e3] py-2.5 text-xs font-medium text-white transition-all duration-300 hover:bg-[#0077ED] active:scale-95"
             >
@@ -62,7 +67,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </button>
 
             {/* Secondary Button (Minimalist) */}
-            <button 
+            <button
               onClick={handleWhatsAppClick}
               className="flex items-center justify-center gap-1 rounded-full bg-[#2c2c2e] py-2.5 text-xs font-medium text-white transition-all duration-300 hover:bg-[#3a3a3c] active:scale-95"
             >
