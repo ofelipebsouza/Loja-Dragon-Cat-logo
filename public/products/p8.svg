@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Estação 3 em 1 Wireless">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07070c"/>
+      <stop offset="0.55" stop-color="#0d0d18"/>
+      <stop offset="1" stop-color="#141424"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0071e3" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0071e3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="purpleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#f7f7fa"/>
+      <stop offset="0.55" stop-color="#d4d4dc"/>
+      <stop offset="1" stop-color="#8e8e99"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4da3ff"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#9fc4ff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <circle cx="170" cy="120" r="280" fill="url(#blueGlow)"/>
+  <circle cx="660" cy="500" r="320" fill="url(#purpleGlow)"/>
+  <ellipse cx="400" cy="508" rx="196" ry="26" fill="#000000" opacity="0.45"/>
+
+      <g>
+        <rect x="262" y="392" width="276" height="46" rx="23" fill="#2c2c2e" stroke="#4b4b50" stroke-width="4"/>
+        <path d="M332 392V262a26 26 0 0 1 26-26h38" fill="none" stroke="#4b4b50" stroke-width="14" stroke-linecap="round"/>
+        <rect x="330" y="214" width="104" height="166" rx="18" fill="#1d1d1f" stroke="#4b4b50" stroke-width="4"/>
+        <rect x="344" y="228" width="76" height="138" rx="12" fill="#0a0a0f"/>
+        <path d="M500 392v-24" stroke="#4b4b50" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="500" cy="322" r="48" fill="none" stroke="url(#accent)" stroke-width="9" opacity="0.9"/>
+        <circle cx="500" cy="322" r="28" fill="#1d1d1f" stroke="#3a3a3c" stroke-width="4"/>
+        <ellipse cx="398" cy="414" rx="58" ry="12" fill="none" stroke="#4da3ff" stroke-width="5" opacity="0.8"/>
+        <circle cx="500" cy="414" r="7" fill="#a78bfa"/>
+      </g>
+  <text x="48" y="552" fill="#ffffff" fill-opacity="0.28" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="4">LOJA DRAGON</text>
+</svg>

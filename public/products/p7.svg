@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Headphone Studio Max">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07070c"/>
+      <stop offset="0.55" stop-color="#0d0d18"/>
+      <stop offset="1" stop-color="#141424"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0071e3" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0071e3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="purpleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#f7f7fa"/>
+      <stop offset="0.55" stop-color="#d4d4dc"/>
+      <stop offset="1" stop-color="#8e8e99"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4da3ff"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#9fc4ff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <circle cx="170" cy="120" r="280" fill="url(#blueGlow)"/>
+  <circle cx="660" cy="500" r="320" fill="url(#purpleGlow)"/>
+  <ellipse cx="400" cy="508" rx="196" ry="26" fill="#000000" opacity="0.45"/>
+
+      <g>
+        <path d="M298 338v-46a102 102 0 0 1 204 0v46" fill="none" stroke="url(#metal)" stroke-width="24" stroke-linecap="round"/>
+        <rect x="266" y="306" width="60" height="128" rx="28" fill="#2c2c2e" stroke="#4b4b50" stroke-width="4"/>
+        <rect x="474" y="306" width="60" height="128" rx="28" fill="#2c2c2e" stroke="#4b4b50" stroke-width="4"/>
+        <rect x="284" y="330" width="24" height="80" rx="12" fill="url(#accent)" opacity="0.85"/>
+        <rect x="492" y="330" width="24" height="80" rx="12" fill="url(#accent)" opacity="0.85"/>
+        <circle cx="400" cy="208" r="6" fill="#0071e3"/>
+      </g>
+  <text x="48" y="552" fill="#ffffff" fill-opacity="0.28" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="4">LOJA DRAGON</text>
+</svg>
