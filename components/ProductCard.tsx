@@ -1,34 +1,33 @@
 import React from 'react';
-import { ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle, ShoppingBag } from 'lucide-react';
 import { ProductCardProps } from '../types';
-import { WHATSAPP_NUMBER, WHATSAPP_MESSAGE_PREFIX } from '../constants';
+import { WHATSAPP_MESSAGE_PREFIX, WHATSAPP_NUMBER } from '../constants';
+import { formatPrice, useCart } from '../lib/store';
 
-const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) => {
-  const { title, description, price, imageUrl, affiliateLink } = product;
+const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const { currency, add, openCart } = useCart();
+  const { id, title, description, category, imageUrl } = product;
 
   const handleWhatsAppClick = () => {
     const message = encodeURIComponent(`${WHATSAPP_MESSAGE_PREFIX} ${title}`);
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-    window.open(url, '_blank');
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
-  const handleBuyClick = () => {
-    if (onSelect) {
-      onSelect(product);
-    } else if (affiliateLink && affiliateLink !== '#') {
-      window.open(affiliateLink, '_blank');
-    } else {
-      handleWhatsAppClick();
-    }
+  const handleAddToCart = () => {
+    add(id);
+    openCart();
   };
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-[24px] bg-[#1d1d1f] p-0 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-black/50">
-
-      {/* Image Container */}
-      <div
-        className="relative aspect-[4/3] w-full overflow-hidden bg-white/5 cursor-pointer"
-        onClick={() => onSelect && onSelect(product)}
+    <article className="group relative flex flex-col overflow-hidden rounded-[24px] bg-[#1d1d1f] transition-all duration-500 hover:shadow-2xl hover:shadow-black/50">
+      <a
+        href={`#/produto/${id}`}
+        className="relative block aspect-[4/3] w-full overflow-hidden bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+        aria-label={`Ver detalhes de ${title}`}
       >
         <img
           src={imageUrl}
@@ -36,48 +35,66 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) => {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        {/* Subtle vignette */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#1d1d1f] via-transparent to-transparent opacity-40" />
-      </div>
+        <span className="absolute left-4 top-4 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-gray-200 backdrop-blur-md">
+          {category}
+        </span>
+      </a>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col justify-between p-6">
-        <div className="mb-6">
-          <h3 className="mb-2 text-xl font-semibold tracking-tight text-white group-hover:text-blue-400 transition-colors duration-300">{title}</h3>
-          <p className="text-[13px] leading-relaxed text-gray-400 line-clamp-2">
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div className="mb-5">
+          <h3 className="mb-2 text-lg font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-blue-400">
+            <a
+              href={`#/produto/${id}`}
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              {title}
+            </a>
+          </h3>
+          <p className="line-clamp-2 text-[13px] leading-relaxed text-gray-400">
             {description}
           </p>
         </div>
 
         <div>
-          <div className="mb-5 flex items-center justify-between border-t border-white/5 pt-4">
-            <span className="text-sm font-medium text-gray-400">A partir de</span>
+          <div className="mb-4 flex items-center justify-between border-t border-white/5 pt-4">
+            <span className="text-xs font-medium text-gray-500">Preço</span>
             <span className="text-xl font-semibold text-white">
-              {new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(price)}
+              {formatPrice(product, currency)}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            {/* Primary Button (Apple Blue) */}
-            <button
-              onClick={handleBuyClick}
-              className="flex items-center justify-center gap-1 rounded-full bg-[#0071e3] py-2.5 text-xs font-medium text-white transition-all duration-300 hover:bg-[#0077ED] active:scale-95"
-            >
-              Comprar
-            </button>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#0077ed] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1d1d1f]"
+          >
+            <ShoppingBag size={14} />
+            Adicionar ao carrinho
+          </button>
 
-            {/* Secondary Button (Minimalist) */}
-            <button
-              onClick={handleWhatsAppClick}
-              className="flex items-center justify-center gap-1 rounded-full bg-[#2c2c2e] py-2.5 text-xs font-medium text-white transition-all duration-300 hover:bg-[#3a3a3c] active:scale-95"
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <a
+              href={`#/produto/${id}`}
+              className="flex items-center justify-center gap-1 rounded-full bg-white/5 py-2 text-[11px] font-medium text-gray-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
-              <MessageCircle size={14} className="text-green-500" />
+              Ver detalhes
+              <ArrowRight size={12} />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleWhatsAppClick}
+              className="flex items-center justify-center gap-1 rounded-full bg-[#2c2c2e] py-2 text-[11px] font-medium text-white transition-all duration-300 hover:bg-[#3a3a3c] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              aria-label={`Falar no WhatsApp sobre ${title}`}
+            >
+              <MessageCircle size={13} className="text-green-500" />
               WhatsApp
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
