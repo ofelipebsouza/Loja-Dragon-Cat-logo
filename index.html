@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loja Dragon</title>
+    <meta name="description" content="Loja Dragon — acessórios eletrônicos com design premium: áudio, energia, cabos e acessórios essenciais." />
+    <meta name="theme-color" content="#000000" />
+    <title>Loja Dragon — Acessórios Premium</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,12 +30,24 @@
       }
     </script>
     <style>
+      html {
+        color-scheme: dark;
+      }
       body {
         margin: 0;
         padding: 0;
         background-color: #000;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+      }
+      /* Visible keyboard focus across the app */
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 2px solid #0071e3;
+        outline-offset: 2px;
       }
       /* Custom scrollbar for main window */
       ::-webkit-scrollbar {
