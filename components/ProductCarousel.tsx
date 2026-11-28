@@ -28,6 +28,7 @@ const ProductCarousel: React.FC<ProductCarouselProps> = ({ title, products, onPr
         {/* Navigation Arrows - Hidden on Mobile (Native Swipe is better), Visible on Desktop */}
         <div className="hidden gap-2 sm:flex opacity-50 transition-opacity duration-300 group-hover/section:opacity-100">
           <button
+            type="button"
             onClick={() => scroll('left')}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 disabled:opacity-30"
             aria-label="Anterior"
@@ -35,6 +36,7 @@ const ProductCarousel: React.FC<ProductCarouselProps> = ({ title, products, onPr
             <ChevronLeft size={18} />
           </button>
           <button
+            type="button"
             onClick={() => scroll('right')}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95"
             aria-label="Próximo"
